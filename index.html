@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffe6f2, #ffb3d9);
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-size: 28px;
+      padding: 20px 40px;
+      border-radius: 18px;
+      border: none;
+      cursor: pointer;
+      background: #ff5fa2;
+      color: white;
+      box-shadow: 0 0 25px rgba(255, 95, 162, 0.8);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 45px rgba(255, 95, 162, 1);
+    }
+
+    #message {
+      display: none;
+      opacity: 0;
+      max-width: 750px;
+      margin: 30px auto;
+      font-family: 'Pacifico', cursive;
+      font-size: 19px;
+      color: #b30059;
+      text-align: left;
+      line-height: 1.7;
+      transition: opacity 2s;
+    }
+
+    .photo-container {
+      display: inline-block;
+      margin: 15px;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    img {
+      max-width: 240px;
+      border-radius: 18px;
+      border: 4px solid #ff4d94;
+      box-shadow: 0 0 25px rgba(255, 102, 178, 0.9);
+      cursor: pointer;
+    }
+
+    .caption {
+      display: none;
+      margin-top: 8px;
+      font-size: 15px;
+      color: #ff2f92;
+      font-style: italic;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="startBtn">Press Me 💗</button>
+
+  <div id="message">
+    <p>
+      Dear Deki, I know this is a weird thing to make but I wanted to make something you can have forever and ever.
+      I know the result of this is small and kind of bad but I put a lot of effort and I hope that counts for something.
+      I'm so proud of seeing you grow up, and it's such such an honour that you let me be the one to make you feel special
+      on an important day like this. I know you'll think something stupid like I cared about an ex or some weird bs but
+      honestly… no. No one has EVER made me feel so safe with them, or yet alone loved.
+      I want to devote my life for you because you helped me in many secret ways that I couldn't express.
+      You're finally 18 and we made it this far, I wish every year from now on is more sweet.
+      I promise I'll never hurt you and I'll come up with something new for every birthday haha.
+      I know how much you’ve been wanting to feel special on your birthday my love,
+      I pay attention to your little hints you're so cuteee!
+      You mean the absolute world to me.
+      You deserve the best birthday and I hope I was able to make you feel somewhat special.
+      I will show you bit by bit every day how much you truly mean to me.
+      💗
+    </p>
+  </div>
+
+  <!-- Photos + captions -->
+  <div class="photo-container"><img src="photo1.jpg"><div class="caption">iloveyouforever</div></div>
+  <div class="photo-container"><img src="photo2.jpg"><div class="caption">please dont ever leave me</div></div>
+  <div class="photo-container"><img src="photo3.jpg"><div class="caption">this is supposed to be a secret feature</div></div>
+  <div class="photo-container"><img src="photo4.jpg"><div class="caption">i'm scared of losing you, youre my everything</div></div>
+  <div class="photo-container"><img src="photo5.jpg"><div class="caption">i hope when you realize this feature you realize how much you truly mean to me</div></div>
+  <div class="photo-container"><img src="photo6.jpg"><div class="caption">i hope and pray everyday nothing comes between us and our love</div></div>
+  <div class="photo-container"><img src="photo7.jpg"><div class="caption">i'll make you feel special every birthday no matter what</div></div>
+  <div class="photo-container"><img src="photo8.jpg"><div class="caption">the only thing that's gonna split us is death haha</div></div>
+
+  <audio id="song" src="happy.mp3"></audio>
+  <canvas id="confetti"></canvas>
+
+  <script>
+    const btn = document.getElementById('startBtn');
+    const msg = document.getElementById('message');
+    const song = document.getElementById('song');
+    const photos = document.querySelectorAll('.photo-container');
+
+    btn.addEventListener('click', () => {
+      btn.style.display = 'none';
+
+      msg.style.display = 'block';
+      setTimeout(() => msg.style.opacity = 1, 100);
+
+      photos.forEach((p, i) => {
+        setTimeout(() => p.style.opacity = 1, 600 * i);
+      });
+
+      song.play();
+      launchConfetti();
+    });
+
+    photos.forEach(container => {
+      const img = container.querySelector('img');
+      const cap = container.querySelector('.caption');
+
+      img.addEventListener('click', () => {
+        cap.style.display = cap.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+
+    // Simple confetti
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function launchConfetti() {
+      let pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 40,
+        color: ['#ff4d94','#ffcce6','#ff80bf'][Math.floor(Math.random()*3)]
+      }));
+
+      let angle = 0;
+      function draw() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        pieces.forEach(p => {
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          ctx.fill();
+        });
+        update();
+      }
+      function update() {
+        angle += 0.01;
+        pieces.forEach(p => {
+          p.y += Math.cos(angle + p.d) + 1;
+          p.x += Math.sin(angle);
+          if (p.y > canvas.height) p.y = -10;
+        });
+      }
+      let interval = setInterval(draw, 20);
+      setTimeout(() => clearInterval(interval), 4000);
+    }
+  </script>
+
+</body>
+</html>
